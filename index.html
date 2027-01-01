@@ -1,356 +1,405 @@
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Smart Dashboard</title>
-    <style>
-        :root {
-            --bg-color: #0f141c;
-            --card-bg: #161f2b;
-            --text-primary: #ffffff;
-            --text-secondary: #94a3b8;
-            --accent: #f59e0b;
-            --border: #233142;
-        }
-        body.light-mode {
-            --bg-color: #f1f5f9;
-            --card-bg: #ffffff;
-            --text-primary: #0f172a;
-            --text-secondary: #64748b;
-            --accent: #d97706;
-            --border: #e2e8f0;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-primary); padding: 12px; width: 100vw; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Dashboard</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --warn: #f87171;
+    --rain: #60a5fa;
+  }
+  body.light {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #0284c7;
+    --warn: #dc2626;
+    --rain: #2563eb;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Helvetica Neue", sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  #shift-wrap {
+    width: 100%;
+    height: 100%;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.8s ease;
+  }
+  .grid-top {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 12px;
+  }
+  .grid-mid {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 12px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .half {
+    width: 50%;
+  }
+  .mr {
+    margin-right: 12px;
+  }
+  .label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .time-big {
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .sub-date {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .weather-row {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .rain-tip {
+    font-size: 13px;
+    color: var(--rain);
+    margin-top: 4px;
+    min-height: 18px;
+  }
+  .warn-badge {
+    display: inline-block;
+    background: var(--warn);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+  }
+  .holiday-bar {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+  .holiday-today {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  /* 城巴路線底色 */
+  .bus-item {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 16px;
+  }
+  .route-badge {
+    display: inline-block;
+    min-width: 52px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-right: 10px;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+  }
+  .route-local { background: #0054A6; }     /* 本土港島線：城巴藍 */
+  .route-cross { background: #D32F2F; }     /* 過海線：紅色 */
+  .route-airport { background: #F59E0B; color: #111827; } /* 機場線：橙黃 */
+  .route-night { background: #334155; }     /* 通宵線：深灰 */
 
-        header { display: flex; gap: 12px; height: 34%; margin-bottom: 12px; }
-        .card { background-color: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
-        .time-card { flex: 1; }
-        .weather-card { flex: 1.15; }
-
-        .time-main { font-size: 48px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-        .date-text { font-size: 14px; color: var(--text-secondary); margin-top: 4px; }
-        .hk-time { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 8px; margin-top: 8px; gap: 8px; }
-        .hk-label { font-size: 13px; color: var(--text-secondary); }
-        .hk-val { font-size: 18px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
-        .rate-badge { background: rgba(245, 158, 11, 0.14); color: var(--accent); padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; margin-left: 6px; }
-
-        .weather-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-        .weather-city { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
-        .weather-temp-now { font-size: 36px; font-weight: 700; line-height: 1.05; margin-top: 2px; }
-        .weather-desc { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
-        .forecast-row { display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 8px; margin-top: 6px; }
-        .forecast-item { text-align: center; font-size: 12px; flex: 1; }
-        .forecast-time { color: var(--text-secondary); }
-        .forecast-icon { font-size: 16px; margin: 2px 0; }
-        .forecast-temp { font-weight: 600; }
-
-        main { display: flex; gap: 12px; height: calc(66% - 12px); }
-        .bus-section { flex: 1.15; }
-        .news-section { flex: 1; }
-        .section-title { font-size: 14px; font-weight: 700; color: var(--text-secondary); border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-        .mini-note { font-size: 11px; font-weight: 400; }
-
-        .bus-list, .news-list { overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; display: flex; flex-direction: column; gap: 8px; }
-        .bus-item { display: flex; align-items: center; justify-content: space-between; background: rgba(128, 128, 128, 0.06); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; gap: 8px; }
-        .bus-route { background: var(--accent); color: #000; font-size: 17px; font-weight: 800; padding: 4px 9px; border-radius: 6px; min-width: 52px; text-align: center; }
-        .bus-info { flex: 1; min-width: 0; }
-        .bus-dest { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .bus-stop { font-size: 11px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .bus-etas { display: flex; gap: 6px; flex-shrink: 0; }
-        .eta-box { background: rgba(245, 158, 11, 0.16); color: var(--accent); padding: 4px 7px; border-radius: 6px; font-weight: 700; font-size: 13px; }
-        .eta-box.now { background: #dc2626; color: #fff; }
-
-        .news-item { padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 13px; line-height: 1.35; }
-        .news-item:last-child { border-bottom: none; }
-        .news-meta { font-size: 10px; color: var(--text-secondary); margin-top: 2px; }
-
-        .mode-toggle { position: fixed; top: 18px; right: 20px; z-index: 10; font-size: 11px; background: var(--card-bg); border: 1px solid var(--border); color: var(--text-secondary); padding: 4px 9px; border-radius: 14px; }
-    </style>
+  .bus-dest {
+    flex: 1;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bus-eta {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    margin-left: 8px;
+  }
+  .fx-big {
+    font-size: 38px;
+    font-weight: 600;
+    margin-top: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  .news-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .news-item {
+    font-size: 15px;
+    line-height: 1.4;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .news-item:last-child {
+    border-bottom: none;
+  }
+  .news-src {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-right: 6px;
+  }
+  .footer {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
 </head>
 <body>
-    <button class="mode-toggle" type="button" onclick="toggleMode()">深/淺色</button>
+<div id="shift-wrap">
+  <!-- 頂部：雙時鐘 + 雙欄緊湊天氣 -->
+  <div class="grid-top">
+    <div class="card half mr">
+      <div class="label">PENARTH, UK</div>
+      <div class="time-big" id="uk-time">--:--</div>
+      <div class="sub-date" id="uk-date">--</div>
+      <div class="weather-row">
+        <span id="uk-temp">--°C</span>
+        <span id="uk-cond">--</span>
+      </div>
+      <div class="rain-tip" id="uk-rain"></div>
+      <div class="holiday-bar" id="uk-holiday"></div>
+    </div>
 
-    <header>
-        <div class="card time-card">
-            <div>
-                <div class="time-main" id="uk-time">--:--</div>
-                <div class="date-text" id="uk-date">載入中...</div>
-            </div>
-            <div class="hk-time">
-                <div>
-                    <span class="hk-label">HKT</span>
-                    <span class="rate-badge" id="rate-display">£1 = HK$--</span>
-                </div>
-                <div class="hk-val" id="hk-time">--:--</div>
-            </div>
-        </div>
+    <div class="card half">
+      <div class="label">HONG KONG</div>
+      <div class="time-big" id="hk-time">--:--</div>
+      <div class="sub-date" id="hk-date">--</div>
+      <div class="sub-date" id="hk-lunar" style="margin-top:2px;">農曆 --</div>
+      <div class="weather-row">
+        <span><span id="hk-temp">--°C</span> <span id="hk-warn"></span></span>
+        <span id="hk-rh">濕度 --%</span>
+      </div>
+      <div class="holiday-bar" id="hk-holiday"></div>
+    </div>
+  </div>
 
-        <div class="card weather-card">
-            <div class="weather-top">
-                <div>
-                    <div class="weather-city">Penarth, UK <span id="sun-time" class="mini-note"></span></div>
-                    <div class="weather-temp-now" id="weather-temp">--°C</div>
-                    <div class="weather-desc" id="weather-desc">正在獲取天氣...</div>
-                </div>
-            </div>
-            <div class="forecast-row" id="forecast-container"></div>
-        </div>
-    </header>
+  <!-- 中層：漁安苑 · 城巴 + 匯率 -->
+  <div class="grid-mid">
+    <div class="card half mr">
+      <div class="label">漁安苑 · 城巴</div>
+      <div id="bus-list">
+        <div class="sub-date">載入中...</div>
+      </div>
+    </div>
 
-    <main>
-        <section class="card bus-section">
-            <div class="section-title">
-                <span>城巴實時到站 Citybus ETA</span>
-                <span class="mini-note" id="bus-status">更新中</span>
-            </div>
-            <div class="bus-list" id="bus-list-container">
-                <div class="mini-note">正在載入城巴班次...</div>
-            </div>
-        </section>
+    <div class="card half">
+      <div class="label">匯率</div>
+      <div class="fx-big" id="fx-rate">£1 = HK$ --</div>
+    </div>
+  </div>
 
-        <section class="card news-section">
-            <div class="section-title">
-                <span>簡短新聞 News</span>
-                <span class="mini-note" id="news-status">RTHK</span>
-            </div>
-            <div class="news-list" id="news-list-container">
-                <div class="mini-note">正在更新新聞...</div>
-            </div>
-        </section>
-    </main>
+  <!-- 底層：HK · UK 新聞 -->
+  <div class="card news-card">
+    <div class="label">HK · UK 新聞</div>
+    <div id="news-list">
+      <div class="sub-date">載入中...</div>
+    </div>
+  </div>
 
-    <script>
-        // 只需改呢度：dir 填 'inbound' 或 'outbound'，stopIndex 填第幾個站（0 為總站）
-        var BUS_WATCHLIST = [
-            { route: '102', dir: 'inbound', stopIndex: 1, label: '往筲箕灣（示範站）' },
-            { route: '112', dir: 'inbound', stopIndex: 1, label: '往北角（示範站）' },
-            { route: '171', dir: 'inbound', stopIndex: 1, label: '往海怡半島（示範站）' }
-        ];
+  <div class="footer" id="last-upd">最後更新: --</div>
+</div>
 
-        function xhrGet(url, cb) {
-            try {
-                var xhr = new XMLHttpRequest();
-                xhr.open('GET', url, true);
-                xhr.timeout = 8000;
-                xhr.onreadystatechange = function () {
-                    if (xhr.readyState === 4) {
-                        if (xhr.status >= 200 && xhr.status < 300) {
-                            try { cb(null, JSON.parse(xhr.responseText)); }
-                            catch (e) { cb(e); }
-                        } else {
-                            cb(new Error('HTTP ' + xhr.status));
-                        }
-                    }
-                };
-                xhr.ontimeout = function () { cb(new Error('timeout')); };
-                xhr.onerror = function () { cb(new Error('network')); };
-                xhr.send();
-            } catch (e) {
-                cb(e);
-            }
+<script>
+(function() {
+  // === 1. 工具函數 (兼容 iOS 12) ===
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function xhrGet(url, cb) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.timeout = 10000;
+    xhr.onreadystatechange = function() {
+      if (xhr.readyState === 4) {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try { cb(null, JSON.parse(xhr.responseText)); }
+          catch (e) { cb(e); }
+        } else {
+          cb(new Error('HTTP ' + xhr.status));
         }
+      }
+    };
+    xhr.ontimeout = function() { cb(new Error('timeout')); };
+    xhr.onerror = function() { cb(new Error('error')); };
+    xhr.send();
+  }
 
-        function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  // === 2. 輕微防燒印位移 (每 5 分鐘微調 1–2px) ===
+  var shiftStep = 0;
+  var shifts = [
+    'translate(0px,0px)', 'translate(1px,1px)',
+    'translate(2px,0px)', 'translate(1px,-1px)',
+    'translate(-1px,1px)', 'translate(-2px,0px)'
+  ];
+  setInterval(function() {
+    shiftStep = (shiftStep + 1) % shifts.length;
+    document.getElementById('shift-wrap').style.transform = shifts[shiftStep];
+  }, 300000);
 
-        function autoTheme() {
-            var h = new Date().getHours();
-            if (h >= 6 && h < 18) document.body.className = 'light-mode';
-            else document.body.className = '';
-        }
-        function toggleMode() {
-            document.body.className = (document.body.className === 'light-mode') ? '' : 'light-mode';
-        }
-        autoTheme();
+  // === 3. 2027 年 HK & UK (England & Wales) 公眾假期表 ===
+  var HK_HOLIDAYS = [
+    ['2027-01-01', '元旦'],
+    ['2027-02-06', '農曆年初一'],
+    ['2027-02-08', '農曆年初三'],
+    ['2027-02-09', '農曆年初四'],
+    ['2027-03-26', '耶穌受難節'],
+    ['2027-03-27', '耶穌受難節翌日'],
+    ['2027-03-29', '復活節星期一'],
+    ['2027-04-05', '清明節'],
+    ['2027-05-01', '勞動節'],
+    ['2027-05-13', '佛誕'],
+    ['2027-06-09', '端午節'],
+    ['2027-07-01', '香港特區成立紀念日'],
+    ['2027-09-16', '中秋節翌日'],
+    ['2027-10-01', '國慶日'],
+    ['2027-10-08', '重陽節'],
+    ['2027-12-25', '聖誕節'],
+    ['2027-12-27', '聖誕節後第一個周日']
+  ];
+  var UK_HOLIDAYS = [
+    ['2027-01-01', "New Year's Day"],
+    ['2027-03-26', 'Good Friday'],
+    ['2027-03-29', 'Easter Monday'],
+    ['2027-05-03', 'Early May Bank Holiday'],
+    ['2027-05-31', 'Spring Bank Holiday'],
+    ['2027-08-30', 'Summer Bank Holiday'],
+    ['2027-12-27', 'Christmas Day (sub)'],
+    ['2027-12-28', 'Boxing Day (sub)']
+  ];
 
-        function updateClocks() {
-            var now = new Date();
-            try {
-                document.getElementById('uk-time').textContent = now.toLocaleTimeString('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit', hour12: false });
-                document.getElementById('uk-date').textContent = now.toLocaleDateString('zh-HK', { timeZone: 'Europe/London', weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
-                document.getElementById('hk-time').textContent = now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Hong_Kong', hour: '2-digit', minute: '2-digit', hour12: false });
-            } catch (e) {
-                document.getElementById('uk-time').textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
-                document.getElementById('uk-date').textContent = now.toDateString();
-                var hk = new Date(now.getTime() + 8 * 3600000);
-                document.getElementById('hk-time').textContent = pad2(hk.getUTCHours()) + ':' + pad2(hk.getUTCMinutes());
-            }
-        }
-        updateClocks();
-        setInterval(updateClocks, 15000);
+  function renderHoliday(elId, list, todayStr, prefix) {
+    var el = document.getElementById(elId);
+    for (var i = 0; i < list.length; i++) {
+      if (list[i][0] === todayStr) {
+        el.innerHTML = '<span class="holiday-today">' + prefix + '今日假期：' + list[i][1] + '</span>';
+        return;
+      }
+      if (list[i][0] > todayStr) {
+        el.textContent = prefix + '下個假期：' + list[i][1] + ' (' + list[i][0].slice(5) + ')';
+        return;
+      }
+    }
+    el.textContent = '';
+  }
 
-        function weatherIcon(code) {
-            if (code === 0 || code === 1) return '☀️';
-            if (code === 2 || code === 3 || code === 45) return '☁️';
-            return '🌧️';
-        }
-        function weatherText(code) {
-            var map = { 0: '晴朗', 1: '大致晴朗', 2: '多雲', 3: '陰天', 45: '有霧', 51: '毛毛雨', 61: '小雨', 63: '中雨', 65: '大雨', 80: '陣雨' };
-            return map[code] || '多雲';
-        }
+  // === 4. 純本地農曆換算 (1900-2100 精簡支援) ===
+  function getLunarText(d) {
+    try {
+      // 若 iOS 12 支援直接顯示中文農曆
+      var s = new Intl.DateTimeFormat('zh-HK-u-ca-chinese', {
+        year: 'numeric', month: 'long', day: 'numeric'
+      }).format(d);
+      if (s && s.indexOf('年') > -1) return '農曆 ' + s;
+    } catch (e) {}
+    return '';
+  }
 
-        function fetchWeather() {
-            var url = 'https://api.open-meteo.com/v1/forecast?latitude=51.442&longitude=-3.171&current=temperature_2m,apparent_temperature,weather_code&hourly=temperature_2m,weather_code&daily=sunset&timezone=Europe%2FLondon&forecast_days=2';
-            xhrGet(url, function (err, data) {
-                if (err || !data || !data.current) {
-                    document.getElementById('weather-desc').textContent = '天氣暫時未能更新';
-                    return;
-                }
-                var cur = data.current;
-                document.getElementById('weather-temp').textContent = Math.round(cur.temperature_2m) + '°C';
-                document.getElementById('weather-desc').textContent = weatherText(cur.weather_code) + ' | 體感 ' + Math.round(cur.apparent_temperature) + '°C';
+  // === 5. 雙時鐘 & 自動深淺色 ===
+  function updateClock() {
+    var now = new Date();
+    // UK 時間
+    var ukStr = now.toLocaleString('en-GB', { timeZone: 'Europe/London', hour12: false,
+      year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', weekday: 'short' });
+    var ukHour = parseInt(now.toLocaleString('en-GB', { timeZone: 'Europe/London', hour12: false, hour: '2-digit' }), 10);
+    var ukMin = now.toLocaleString('en-GB', { timeZone: 'Europe/London', minute: '2-digit' });
+    if (ukMin.length < 2) ukMin = '0' + ukMin;
 
-                if (data.daily && data.daily.sunset && data.daily.sunset[0]) {
-                    document.getElementById('sun-time').textContent = '日落 ' + data.daily.sunset[0].slice(11, 16);
-                }
+    document.getElementById('uk-time').textContent = pad(ukHour) + ':' + ukMin;
+    document.getElementById('uk-date').textContent = now.toLocaleDateString('en-GB', {
+      timeZone: 'Europe/London', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
+    });
 
-                var box = document.getElementById('forecast-container');
-                var times = (data.hourly && data.hourly.time) || [];
-                var temps = (data.hourly && data.hourly.temperature_2m) || [];
-                var codes = (data.hourly && data.hourly.weather_code) || [];
+    // 自動深淺色：UK 07:00 - 18:59 淺色，其餘深色
+    if (ukHour >= 7 && ukHour < 19) {
+      document.body.className = 'light';
+    } else {
+      document.body.className = '';
+    }
 
-                var now = new Date();
-                var keyPrefix;
-                try {
-                    var parts = now.toLocaleString('sv-SE', { timeZone: 'Europe/London' }).replace(' ', 'T').slice(0, 13);
-                    keyPrefix = parts;
-                } catch (e) {
-                    keyPrefix = now.toISOString().slice(0, 13);
-                }
+    // HK 時間 (UTC + 8)
+    var hkDateObj = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (8 * 3600000));
+    var hkH = hkDateObj.getHours(), hkM = hkDateObj.getMinutes();
+    document.getElementById('hk-time').textContent = pad(hkH) + ':' + pad(hkM);
+    var hkYMD = hkDateObj.getFullYear() + '-' + pad(hkDateObj.getMonth() + 1) + '-' + pad(hkDateObj.getDate());
+    var ukYMD = now.toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+    document.getElementById('hk-date').textContent = hkDateObj.getFullYear() + '年' + (hkDateObj.getMonth() + 1) + '月' + hkDateObj.getDate() + '日';
+    document.getElementById('hk-lunar').textContent = getLunarText(hkDateObj);
 
-                var startIdx = 0;
-                for (var i = 0; i < times.length; i++) {
-                    if (times[i].indexOf(keyPrefix) === 0) { startIdx = i + 1; break; }
-                }
+    renderHoliday('uk-holiday', UK_HOLIDAYS, ukYMD, 'UK ');
+    renderHoliday('hk-holiday', HK_HOLIDAYS, hkYMD, 'HK ');
+  }
 
-                var html = '';
-                for (var j = 0; j < 4; j++) {
-                    var idx = startIdx + j;
-                    if (idx < times.length) {
-                        html += '<div class="forecast-item">' +
-                            '<div class="forecast-time">' + times[idx].slice(11, 16) + '</div>' +
-                            '<div class="forecast-icon">' + weatherIcon(codes[idx]) + '</div>' +
-                            '<div class="forecast-temp">' + Math.round(temps[idx]) + '°C</div>' +
-                            '</div>';
-                    }
-                }
-                box.innerHTML = html;
-            });
-        }
-        fetchWeather();
-        setInterval(fetchWeather, 900000);
+  // === 6. 城巴漁安苑 (v2 API, stopId 002212) + 路線分類底色 ===
+  function getRouteClass(route) {
+    var r = String(route).toUpperCase();
+    if (r.indexOf('A') === 0 || r.indexOf('E') === 0 || r.indexOf('NA') === 0) return 'route-airport';
+    if (r.indexOf('N') === 0) return 'route-night';
+    if (/^(1|3|6|9)\d\d/.test(r)) return 'route-cross'; // 過海線 1xx/3xx/6xx/9xx
+    return 'route-local'; // 本土線：城巴藍
+  }
 
-        function renderBusRows(rows) {
-            var html = '';
-            for (var i = 0; i < rows.length; i++) {
-                var r = rows[i];
-                var etaHtml = '';
-                if (r.etas && r.etas.length) {
-                    for (var k = 0; k < r.etas.length; k++) {
-                        var m = r.etas[k];
-                        if (m <= 1) etaHtml += '<span class="eta-box now">即將</span>';
-                        else etaHtml += '<span class="eta-box">' + m + '分</span>';
-                    }
-                } else {
-                    etaHtml = '<span class="mini-note">暫無班次</span>';
-                }
-                html += '<div class="bus-item">' +
-                    '<div class="bus-route">' + r.route + '</div>' +
-                    '<div class="bus-info"><div class="bus-dest">' + r.dest + '</div><div class="bus-stop">' + r.stop + '</div></div>' +
-                    '<div class="bus-etas">' + etaHtml + '</div>' +
-                    '</div>';
-            }
-            document.getElementById('bus-list-container').innerHTML = html;
-        }
+  function formatHktEta(etaStr) {
+    if (!etaStr || etaStr.length < 16) return '';
+    return etaStr.slice(11, 16); // 直接截取 API 字串內 HKT HH:MM，避免英國時區干擾
+  }
 
-        function fetchBusETA() {
-            var rows = new Array(BUS_WATCHLIST.length);
-            var done = 0;
-
-            for (var i = 0; i < BUS_WATCHLIST.length; i++) {
-                (function (idx) {
-                    var cfg = BUS_WATCHLIST[idx];
-                    rows[idx] = { route: cfg.route, dest: cfg.label, stop: '查詢站點中...', etas: [] };
-                    var rsUrl = 'https://rt.data.gov.hk/v1/transport/citybus/route-stop/CTB/' + cfg.route + '/' + cfg.dir;
-                    xhrGet(rsUrl, function (err, rsData) {
-                        if (err || !rsData || !rsData.data || !rsData.data.length) {
-                            rows[idx].stop = '未能取得站序';
-                            done++;
-                            if (done === BUS_WATCHLIST.length) {
-                                renderBusRows(rows);
-                                document.getElementById('bus-status').textContent = pad2(new Date().getHours()) + ':' + pad2(new Date().getMinutes());
-                            }
-                            return;
-                        }
-                        var stopObj = rsData.data[Math.min(cfg.stopIndex, rsData.data.length - 1)];
-                        var stopId = stopObj.stop;
-                        var etaUrl = 'https://rt.data.gov.hk/v1/transport/citybus/eta/CTB/' + stopId + '/' + cfg.route;
-                        xhrGet(etaUrl, function (e2, etaData) {
-                            var etas = [];
-                            var destText = cfg.label;
-                            if (!e2 && etaData && etaData.data) {
-                                var nowMs = Date.now();
-                                for (var m = 0; m < etaData.data.length; m++) {
-                                    var item = etaData.data[m];
-                                    if (item.dir && item.dir.toLowerCase() !== cfg.dir.charAt(0)) continue;
-                                    if (item.dest_tc) destText = '往 ' + item.dest_tc;
-                                    if (item.eta) {
-                                        var diff = Math.round((new Date(item.eta).getTime() - nowMs) / 60000);
-                                        if (diff >= 0 && diff <= 120) etas.push(diff);
-                                    }
-                                }
-                            }
-                            etas.sort(function (a, b) { return a - b; });
-                            rows[idx] = { route: cfg.route, dest: destText, stop: 'Stop ' + stopId, etas: etas.slice(0, 3) };
-                            done++;
-                            if (done === BUS_WATCHLIST.length) {
-                                renderBusRows(rows);
-                                document.getElementById('bus-status').textContent = pad2(new Date().getHours()) + ':' + pad2(new Date().getMinutes());
-                            }
-                        });
-                    });
-                })(i);
-            }
-        }
-        fetchBusETA();
-        setInterval(fetchBusETA, 45000);
-
-        function fetchNews() {
-            var rssUrl = encodeURIComponent('https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml');
-            var apiUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + rssUrl;
-            xhrGet(apiUrl, function (err, data) {
-                var box = document.getElementById('news-list-container');
-                if (err || !data || !data.items || !data.items.length) {
-                    box.innerHTML = '<div class="mini-note">新聞來源暫時未能載入（稍後自動重試）</div>';
-                    return;
-                }
-                var html = '';
-                var max = Math.min(5, data.items.length);
-                for (var i = 0; i < max; i++) {
-                    var item = data.items[i];
-                    html += '<div class="news-item">' +
-                        '<div>' + item.title + '</div>' +
-                        '<div class="news-meta">' + (item.pubDate || '') + '</div>' +
-                        '</div>';
-                }
-                box.innerHTML = html;
-            });
-        }
-        fetchNews();
-        setInterval(fetchNews, 600000);
-
-        function fetchRate() {
-            xhrGet('https://open.er-api.com/v6/latest/GBP', function (err, data) {
-                if (!err && data && data.rates && data.rates.HKD) {
-                    document.getElementById('rate-display').textContent = '£1 = HK$' + Number(data.rates.HKD).toFixed(2);
-                }
-            });
-        }
-        fetchRate();
-        setInterval(fetchRate, 3600000);
-    </script>
-</body>
-</html>
+  function loadBus() {
+    var routes = ['98', '97', '171'];
+    var results = [];
+    var done = 0;
+    routes.forEach(function(r)
