@@ -11,15 +11,13 @@
     --bg: #0f172a; --card: #1e293b; --border: #334155;
     --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
     --warn: #f87171; --rain: #60a5fa;
-    --cal-hol-bg: rgba(248, 113, 113, 0.22);
-    --cal-hol-txt: #fca5a5;
+    --cal-hol-bg: rgba(248, 113, 113, 0.22); --cal-hol-txt: #fca5a5;
   }
   body.light {
     --bg: #f1f5f9; --card: #ffffff; --border: #cbd5e1;
     --text: #0f172a; --muted: #64748b; --accent: #0284c7;
     --warn: #dc2626; --rain: #2563eb;
-    --cal-hol-bg: rgba(220, 38, 38, 0.12);
-    --cal-hol-txt: #b91c1c;
+    --cal-hol-bg: rgba(220, 38, 38, 0.12); --cal-hol-txt: #b91c1c;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -28,36 +26,34 @@
     overflow: hidden; -webkit-font-smoothing: antialiased;
   }
   #shift-wrap {
-    width: 100%; height: 100%; padding: 12px;
+    width: 100%; height: 100%; padding: 10px 12px;
     display: flex; flex-direction: column; transition: transform 0.8s ease;
   }
-  .grid-top, .grid-mid { display: flex; flex-direction: row; margin-bottom: 10px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+  .grid-top, .grid-mid { display: flex; flex-direction: row; margin-bottom: 8px; flex-shrink: 0; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 13px; }
   .half { width: 50%; }
   .mr { margin-right: 10px; }
-  .label { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 5px; }
-  .time-big { font-size: 52px; font-weight: 600; line-height: 1.05; font-variant-numeric: tabular-nums; }
-  .sub-date { font-size: 13px; color: var(--muted); margin-top: 4px; }
-  .fx-inline {
-    font-size: 13px; font-weight: 600; color: var(--accent);
-    margin-top: 3px; font-variant-numeric: tabular-nums;
-  }
+  .label { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 4px; }
+  .time-big { font-size: 46px; font-weight: 600; line-height: 1.02; font-variant-numeric: tabular-nums; }
+  .sub-date { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .fx-inline { font-size: 12px; font-weight: 600; color: var(--accent); margin-top: 2px; font-variant-numeric: tabular-nums; }
   .weather-row {
-    margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border);
-    font-size: 14px; display: flex; align-items: center; justify-content: space-between;
+    margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border);
+    font-size: 13px; display: flex; align-items: center; justify-content: space-between;
   }
-  .rain-tip { font-size: 12px; color: var(--rain); margin-top: 3px; min-height: 16px; }
+  .rain-tip { font-size: 12px; color: var(--rain); margin-top: 2px; min-height: 15px; }
   .warn-badge {
     display: inline-block; background: var(--warn); color: #fff;
-    font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 4px; margin-left: 6px;
+    font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 4px; margin-left: 6px;
   }
-  .holiday-bar { font-size: 12px; color: var(--muted); margin-top: 5px; line-height: 1.35; }
+  .holiday-bar { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
   .holiday-today { color: var(--accent); font-weight: 600; }
-  .bus-item { display: flex; align-items: center; margin-top: 7px; font-size: 15px; }
-  .bus-item:first-child { margin-top: 4px; }
+
+  .bus-item { display: flex; align-items: center; margin-top: 5px; font-size: 14px; }
+  .bus-item:first-child { margin-top: 2px; }
   .route-badge {
-    display: inline-block; min-width: 50px; text-align: center; font-weight: 700;
-    font-size: 14px; padding: 2px 7px; border-radius: 6px; margin-right: 9px;
+    display: inline-block; min-width: 46px; text-align: center; font-weight: 700;
+    font-size: 13px; padding: 2px 6px; border-radius: 6px; margin-right: 8px;
     color: #fff; font-variant-numeric: tabular-nums;
   }
   .route-local { background: #0054A6; }
@@ -65,49 +61,37 @@
   .route-airport { background: #F59E0B; color: #111827; }
   .route-night { background: #334155; }
   .bus-dest { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bus-eta { font-weight: 600; font-variant-numeric: tabular-nums; margin-left: 8px; }
+  .bus-eta { font-weight: 600; font-variant-numeric: tabular-nums; margin-left: 6px; }
 
-  /* 英國本地月曆 */
-  .cal-table {
-    width: 100%; border-collapse: collapse; table-layout: fixed;
-    margin-top: 2px; font-variant-numeric: tabular-nums;
-  }
-  .cal-table th {
-    font-size: 11px; font-weight: 600; color: var(--muted);
-    padding: 2px 0 4px 0; text-align: center;
-  }
-  .cal-table td {
-    text-align: center; padding: 2px 0; font-size: 12px; line-height: 1.6;
-  }
-  .cal-day {
-    display: inline-block; width: 24px; height: 22px; line-height: 22px;
-    border-radius: 6px;
-  }
+  .cal-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+  .cal-table th { font-size: 10px; font-weight: 600; color: var(--muted); padding: 1px 0 3px 0; text-align: center; }
+  .cal-table td { text-align: center; padding: 1px 0; font-size: 11px; line-height: 1.45; }
+  .cal-day { display: inline-block; width: 22px; height: 20px; line-height: 20px; border-radius: 5px; }
   .cal-wknd { color: var(--muted); }
-  .cal-hol {
-    background: var(--cal-hol-bg); color: var(--cal-hol-txt); font-weight: 700;
-  }
-  .cal-today {
-    background: var(--accent); color: #ffffff !important; font-weight: 700;
-  }
+  .cal-hol { background: var(--cal-hol-bg); color: var(--cal-hol-txt); font-weight: 700; }
+  .cal-today { background: var(--accent); color: #fff !important; font-weight: 700; }
 
   .news-card { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; }
   .news-item {
-    font-size: 14px; line-height: 1.35; padding: 4px 0; border-bottom: 1px solid var(--border);
+    font-size: 13px; line-height: 1.3; padding: 3px 0; border-bottom: 1px solid var(--border);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .news-item:last-child { border-bottom: none; }
-  .news-src { font-size: 12px; font-weight: 600; color: var(--accent); margin-right: 6px; }
-  .err-txt { color: var(--warn); font-size: 13px; }
+  .news-src { font-size: 11px; font-weight: 600; color: var(--accent); margin-right: 6px; }
+  .err-txt { color: var(--warn); font-size: 12px; }
+
   .footer-bar {
     display: flex; align-items: center; justify-content: space-between;
-    margin-top: 7px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums;
+    margin-top: 6px; font-size: 11px; color: var(--muted); flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
   }
-  .theme-btn {
-    background: var(--card); color: var(--text); border: 1px solid var(--border);
-    border-radius: 999px; padding: 3px 10px; font-size: 11px; font-family: inherit;
-    -webkit-appearance: none;
+  .mode-group { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .mode-btn {
+    background: var(--card); color: var(--muted); border: none; border-right: 1px solid var(--border);
+    padding: 4px 10px; font-size: 11px; font-family: inherit; -webkit-appearance: none;
   }
+  .mode-btn:last-child { border-right: none; }
+  .mode-btn.active { background: var(--accent); color: #fff; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -125,7 +109,6 @@
       <div class="label">HONG KONG</div>
       <div class="time-big" id="hk-time">--:--</div>
       <div class="sub-date" id="hk-date">--</div>
-      <div class="sub-date" id="hk-lunar" style="margin-top:2px;"></div>
       <div class="fx-inline" id="fx-rate">£1 = HK$ --</div>
       <div class="weather-row">
         <span><span id="hk-temp">--°C</span><span id="hk-warn"></span></span>
@@ -134,22 +117,29 @@
       <div class="holiday-bar" id="hk-holiday"></div>
     </div>
   </div>
+
   <div class="grid-mid">
     <div class="card half mr">
       <div class="label">漁安苑 · 城巴</div>
-      <div id="bus-list"><div class="sub-date">載入中...</div></div>
+      <div id="bus-list"><div class="sub-date">Loading...</div></div>
     </div>
     <div class="card half">
       <div class="label" id="cal-title">UK 月曆</div>
       <div id="cal-box"></div>
     </div>
   </div>
+
   <div class="card news-card">
     <div class="label">HK · UK 新聞</div>
-    <div id="news-list"><div class="sub-date">載入中...</div></div>
+    <div id="news-list"><div class="sub-date">Loading...</div></div>
   </div>
+
   <div class="footer-bar">
-    <button type="button" class="theme-btn" id="theme-btn">主題: 自動</button>
+    <div class="mode-group" role="group" aria-label="Theme mode">
+      <button type="button" class="mode-btn" id="btn-auto" data-mode="auto">Auto</button>
+      <button type="button" class="mode-btn" id="btn-light" data-mode="light">Light</button>
+      <button type="button" class="mode-btn" id="btn-dark" data-mode="dark">Dark</button>
+    </div>
     <span id="last-upd">最後更新: --</span>
   </div>
 </div>
@@ -160,30 +150,41 @@
   var latestUkHour = 12;
   var lastCalKey = '';
 
-  try {
-    var saved = localStorage.getItem('dash_theme_mode');
-    if (saved === 'auto' || saved === 'dark' || saved === 'light') themeMode = saved;
-  } catch (e) {}
-
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
   function setHtml(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
 
+  window.onerror = function(msg, src, line) {
+    setText('last-upd', 'Err L' + line + ': ' + msg);
+  };
+
   function applyTheme() {
     var useLight = themeMode === 'light' || (themeMode === 'auto' && latestUkHour >= 7 && latestUkHour < 19);
     document.body.className = useLight ? 'light' : '';
-    var label = themeMode === 'auto' ? '自動' : (themeMode === 'dark' ? '深色' : '淺色');
-    setText('theme-btn', '主題: ' + label);
+    var modes = ['auto', 'light', 'dark'];
+    for (var i = 0; i < modes.length; i++) {
+      var b = document.getElementById('btn-' + modes[i]);
+      if (b) b.className = 'mode-btn' + (themeMode === modes[i] ? ' active' : '');
+    }
   }
 
-  var themeBtn = document.getElementById('theme-btn');
-  if (themeBtn) {
-    themeBtn.onclick = function() {
-      themeMode = themeMode === 'auto' ? 'dark' : (themeMode === 'dark' ? 'light' : 'auto');
-      try { localStorage.setItem('dash_theme_mode', themeMode); } catch (e) {}
-      applyTheme();
+  try {
+    var saved = localStorage.getItem('dash_theme_mode');
+    if (saved === 'auto' || saved === 'light' || saved === 'dark') themeMode = saved;
+  } catch (e) {}
+
+  var modeBtns = document.querySelectorAll('.mode-btn');
+  for (var bi = 0; bi < modeBtns.length; bi++) {
+    modeBtns[bi].onclick = function() {
+      var m = this.getAttribute('data-mode');
+      if (m === 'auto' || m === 'light' || m === 'dark') {
+        themeMode = m;
+        try { localStorage.setItem('dash_theme_mode', themeMode); } catch (e) {}
+        applyTheme();
+      }
     };
   }
+  applyTheme();
 
   function xhrGet(url, cb, rawText) {
     var done = false;
@@ -193,7 +194,6 @@
       try { xhr.abort(); } catch (e) {}
       cb(new Error('timeout'));
     }, 9000);
-
     var xhr = new XMLHttpRequest();
     xhr.open('GET', url, true);
     xhr.onreadystatechange = function() {
@@ -201,15 +201,12 @@
       done = true;
       clearTimeout(timer);
       if (xhr.status >= 200 && xhr.status < 300) {
-        if (rawText) {
-          cb(null, xhr.responseText);
-        } else {
+        if (rawText) cb(null, xhr.responseText);
+        else {
           try { cb(null, JSON.parse(xhr.responseText)); }
           catch (e) { cb(e); }
         }
-      } else {
-        cb(new Error('HTTP ' + xhr.status));
-      }
+      } else cb(new Error('HTTP ' + xhr.status));
     };
     xhr.onerror = function() {
       if (done) return;
@@ -243,9 +240,7 @@
   ];
 
   function isUkHoliday(ymd) {
-    for (var i = 0; i < UK_HOLIDAYS.length; i++) {
-      if (UK_HOLIDAYS[i][0] === ymd) return true;
-    }
+    for (var i = 0; i < UK_HOLIDAYS.length; i++) if (UK_HOLIDAYS[i][0] === ymd) return true;
     return false;
   }
 
@@ -267,41 +262,25 @@
     var key = year + '-' + month0 + '-' + todayDay;
     if (key === lastCalKey) return;
     lastCalKey = key;
-
     var monthNames = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
     setText('cal-title', monthNames[month0] + ' ' + year);
-
     var firstDay = new Date(Date.UTC(year, month0, 1));
-    var startOffset = (firstDay.getUTCDay() + 6) % 7; // Mon = 0 ... Sun = 6
+    var startOffset = (firstDay.getUTCDay() + 6) % 7;
     var daysInMonth = new Date(Date.UTC(year, month0 + 1, 0)).getUTCDate();
-
-    var html = '<table class="cal-table"><thead><tr>' +
-      '<th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th><th>S</th>' +
-      '</tr></thead><tbody><tr>';
-
-    var col = 0;
-    for (var i = 0; i < startOffset; i++) {
-      html += '<td></td>';
-      col++;
-    }
-    for (var d = 1; d <= daysInMonth; d++) {
+    var html = '<table class="cal-table"><thead><tr><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th><th>S</th></tr></thead><tbody><tr>';
+    var col = 0, i, d;
+    for (i = 0; i < startOffset; i++) { html += '<td></td>'; col++; }
+    for (d = 1; d <= daysInMonth; d++) {
       var ymd = year + '-' + pad(month0 + 1) + '-' + pad(d);
       var cls = 'cal-day';
       if (col >= 5) cls += ' cal-wknd';
       if (isUkHoliday(ymd)) cls += ' cal-hol';
       if (d === todayDay) cls += ' cal-today';
-
       html += '<td><span class="' + cls + '">' + d + '</span></td>';
       col++;
-      if (col === 7 && d < daysInMonth) {
-        html += '</tr><tr>';
-        col = 0;
-      }
+      if (col === 7 && d < daysInMonth) { html += '</tr><tr>'; col = 0; }
     }
-    while (col > 0 && col < 7) {
-      html += '<td></td>';
-      col++;
-    }
+    while (col > 0 && col < 7) { html += '<td></td>'; col++; }
     html += '</tr></tbody></table>';
     setHtml('cal-box', html);
   }
@@ -313,12 +292,158 @@
     marLast.setUTCDate(31 - ((marLast.getUTCDay() + 6) % 7));
     var octLast = new Date(Date.UTC(y, 9, 31));
     octLast.setUTCDate(31 - ((octLast.getUTCDay() + 6) % 7));
-    var start = Date.UTC(y, 2, marLast.getUTCDate(), 1, 0, 0);
-    var end = Date.UTC(y, 9, octLast.getUTCDate(), 1, 0, 0);
-    return utcMs >= start && utcMs < end;
+    return utcMs >= Date.UTC(y, 2, marLast.getUTCDate(), 1, 0, 0) && utcMs < Date.UTC(y, 9, octLast.getUTCDate(), 1, 0, 0);
   }
 
   function updateClock() {
     try {
       var nowMs = Date.now();
-      var ukOffset = isUkDst(nowMs) ? 1 : 0;
+      var ukDate = new Date(nowMs + (isUkDst(nowMs) ? 1 : 0) * 3600000);
+      var ukH = ukDate.getUTCHours(), ukM = ukDate.getUTCMinutes();
+      var ukY = ukDate.getUTCFullYear(), ukMo = ukDate.getUTCMonth(), ukD = ukDate.getUTCDate();
+      latestUkHour = ukH;
+      setText('uk-time', pad(ukH) + ':' + pad(ukM));
+      var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      setText('uk-date', days[ukDate.getUTCDay()] + ', ' + ukD + ' ' + months[ukMo] + ' ' + ukY);
+      applyTheme();
+      renderUkCalendar(ukY, ukMo, ukD);
+
+      var hkDate = new Date(nowMs + 8 * 3600000);
+      setText('hk-time', pad(hkDate.getUTCHours()) + ':' + pad(hkDate.getUTCMinutes()));
+      setText('hk-date', hkDate.getUTCFullYear() + '年' + (hkDate.getUTCMonth() + 1) + '月' + hkDate.getUTCDate() + '日');
+
+      renderHoliday('uk-holiday', UK_HOLIDAYS, ukY + '-' + pad(ukMo + 1) + '-' + pad(ukD), 'UK ');
+      renderHoliday('hk-holiday', HK_HOLIDAYS, hkDate.getUTCFullYear() + '-' + pad(hkDate.getUTCMonth() + 1) + '-' + pad(hkDate.getUTCDate()), 'HK ');
+    } catch (e) {}
+  }
+
+  function getRouteClass(route) {
+    var r = String(route).toUpperCase();
+    if (/^(A|E|NA)/.test(r)) return 'route-airport';
+    if (/^N/.test(r)) return 'route-night';
+    if (/^(1|3|6|9)\d\d/.test(r)) return 'route-cross';
+    return 'route-local';
+  }
+
+  function loadBus() {
+    var routes = ['98', '97', '171', '78'];
+    var results = [], done = 0;
+    for (var i = 0; i < routes.length; i++) {
+      (function(r) {
+        xhrGet('https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002212/' + r + '?_=' + Date.now(), function(err, data) {
+          done++;
+          if (!err && data && data.data && data.data.length) {
+            var list = [];
+            for (var k = 0; k < data.data.length; k++) if (data.data[k].eta) list.push(data.data[k]);
+            if (list.length) {
+              list.sort(function(a, b) { return a.eta < b.eta ? -1 : (a.eta > b.eta ? 1 : 0); });
+              var etas = [];
+              for (var m = 0; m < Math.min(2, list.length); m++) etas.push(list[m].eta.slice(11, 16));
+              results.push({ route: r, dest: list[0].dest_tc || '', etas: etas, firstEta: list[0].eta });
+            }
+          }
+          if (done === routes.length) {
+            results.sort(function(a, b) { return a.firstEta < b.firstEta ? -1 : (a.firstEta > b.firstEta ? 1 : 0); });
+            if (!results.length) { setHtml('bus-list', '<div class="err-txt">暫無到站班次</div>'); return; }
+            var html = '';
+            for (var j = 0; j < Math.min(4, results.length); j++) {
+              var row = results[j];
+              html += '<div class="bus-item"><span class="route-badge ' + getRouteClass(row.route) + '">' + row.route +
+                '</span><span class="bus-dest">往' + row.dest + '</span><span class="bus-eta">' + row.etas.join(', ') + '</span></div>';
+            }
+            setHtml('bus-list', html);
+          }
+        });
+      })(routes[i]);
+    }
+  }
+
+  function loadUkWeather() {
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=51.43&longitude=-3.18&current=temperature_2m,weather_code&hourly=precipitation_probability&forecast_hours=6&models=ukmo_seamless&timezone=Europe%2FLondon';
+    xhrGet(url, function(err, d) {
+      if (err || !d || !d.current) { setText('uk-cond', '連線失敗'); return; }
+      setText('uk-temp', Math.round(d.current.temperature_2m) + '°C');
+      var code = d.current.weather_code;
+      setText('uk-cond', code === 0 ? 'Clear' : (code < 4 ? 'Cloudy' : (code < 70 ? 'Rain' : 'Showers')));
+      var probs = (d.hourly && d.hourly.precipitation_probability) || [], maxP = 0;
+      for (var i = 0; i < probs.length; i++) if (probs[i] > maxP) maxP = probs[i];
+      setText('uk-rain', maxP >= 40 ? ('未來幾小時落雨機會 ' + maxP + '%，記得帶遮') : '');
+    });
+  }
+
+  function loadHkWeather() {
+    xhrGet('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc', function(err, d) {
+      if (err || !d) return;
+      if (d.temperature && d.temperature.data && d.temperature.data.length) setText('hk-temp', d.temperature.data[0].value + '°C');
+      if (d.humidity && d.humidity.data && d.humidity.data.length) setText('hk-rh', '濕度 ' + d.humidity.data[0].value + '%');
+      setHtml('hk-warn', (d.warningMessage && d.warningMessage.length) ? '<span class="warn-badge">有警告</span>' : '');
+    });
+  }
+
+  function loadFx() {
+    xhrGet('https://open.er-api.com/v6/latest/GBP', function(err, d) {
+      if (!err && d && d.rates && d.rates.HKD) setText('fx-rate', '£1 = HK$ ' + Number(d.rates.HKD).toFixed(2));
+    });
+  }
+
+  function cleanXmlText(s) {
+    return s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/^\s+|\s+$/g, '');
+  }
+
+  function parseRssXmlTitles(xmlStr, limit) {
+    var titles = [], re = /<item[\s\S]*?<\/item>/gi, m;
+    while ((m = re.exec(xmlStr)) && titles.length < limit) {
+      var tm = m[0].match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+      if (tm && tm[1]) { var t = cleanXmlText(tm[1]); if (t) titles.push(t); }
+    }
+    return titles;
+  }
+
+  function fetchFeedTitles(srcLabel, rssUrl, cb) {
+    xhrGet('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl), function(err, d) {
+      if (!err && d && d.items && d.items.length) {
+        var out = [];
+        for (var i = 0; i < Math.min(2, d.items.length); i++) out.push({ src: srcLabel, title: cleanXmlText(d.items[i].title || '') });
+        cb(out); return;
+      }
+      xhrGet('https://api.allorigins.win/raw?url=' + encodeURIComponent(rssUrl), function(err2, xml) {
+        if (!err2 && typeof xml === 'string' && xml.indexOf('<item') > -1) {
+          var ts = parseRssXmlTitles(xml, 2), out2 = [];
+          for (var j = 0; j < ts.length; j++) out2.push({ src: srcLabel, title: ts[j] });
+          cb(out2);
+        } else cb([]);
+      }, true);
+    });
+  }
+
+  function loadNews() {
+    var items = [], done = 0;
+    function finish(list) {
+      for (var i = 0; i < list.length; i++) items.push(list[i]);
+      done++;
+      if (done < 2) return;
+      if (!items.length) { setHtml('news-list', '<div class="err-txt">新聞暫未能載入</div>'); return; }
+      var html = '';
+      for (var j = 0; j < items.length; j++) html += '<div class="news-item"><span class="news-src">[' + items[j].src + ']</span>' + items[j].title + '</div>';
+      setHtml('news-list', html);
+    }
+    fetchFeedTitles('明報', 'https://news.mingpao.com/rss/ins/s00001.xml', finish);
+    fetchFeedTitles('BBC Wales', 'https://feeds.bbci.co.uk/news/wales/rss.xml', finish);
+  }
+
+  function refreshAll() {
+    loadBus(); loadUkWeather(); loadHkWeather(); loadFx(); loadNews();
+    var now = new Date();
+    setText('last-upd', '最後更新: ' + pad(now.getHours()) + ':' + pad(now.getMinutes()));
+  }
+
+  updateClock();
+  setInterval(updateClock, 15000);
+  refreshAll();
+  setInterval(refreshAll, 600000);
+  setInterval(loadBus, 60000);
+})();
+</script>
+</body>
+</html>
